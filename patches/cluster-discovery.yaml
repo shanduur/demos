@@ -1,0 +1,4 @@
+# Best to use self-hosted discovery service, we disable it for simplicity of this demo.
+cluster:
+  discovery:
+    enabled: false

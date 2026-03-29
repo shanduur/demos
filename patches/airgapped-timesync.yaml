@@ -1,0 +1,5 @@
+# Best to provide real local NTP server, we use ptp provided by QEMU for simplicity.
+machine:
+  time:
+    servers:
+      - /dev/ptp0

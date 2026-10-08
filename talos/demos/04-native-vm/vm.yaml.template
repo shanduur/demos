@@ -1,0 +1,23 @@
+# Rendered by pre-demo.sh; @ISO_DIGEST@ is not shell-expanded by Talos.
+apiVersion: v1alpha1
+kind: VirtualMachineConfig
+name: talos-iso-demo
+powerState: running
+cpu:
+  count: 1
+memory:
+  size: 512MiB
+firmware:
+  type: bios
+disks:
+  - name: install
+    type: cdrom
+    bootOrder: 1
+    provision:
+      fromImage:
+        library: talos-demo-images
+        file: guest.iso
+        digest: '@ISO_DIGEST@'
+console:
+  serial:
+    enabled: true

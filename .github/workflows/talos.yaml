@@ -1,0 +1,31 @@
+name: Talos workshop
+
+on:
+  pull_request:
+    paths:
+      - talos/**
+      - .github/workflows/talos.yaml
+  push:
+    branches: [main]
+    paths:
+      - talos/**
+      - .github/workflows/talos.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: talos/presentation/package-lock.json
+      - name: Verify official client, scripts, and offline YAML round trip
+        run: make -C talos tools check
+      - name: Install locked dependencies and build the Slidev deck
+        run: make -C talos slides-install build

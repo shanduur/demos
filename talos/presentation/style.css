@@ -1,0 +1,52 @@
+/* Editorial, command-first deck. Slidev loads root style.css automatically. */
+:root {
+  --canvas: #141a21;
+  --ink: #eff3f5;
+  --muted: #aebdca;
+  --blue: #80bce8;
+  --yellow: #f2cb77;
+  --coral: #f29a87;
+  --line: #52616d;
+}
+html, body, #app, .slidev-layout { background: var(--canvas); color: var(--ink); }
+.slidev-layout { padding: 4.2rem 5.1rem; font-family: 'Avenir Next', 'Segoe UI', sans-serif; font-size: 1.65rem; letter-spacing: -.015em; }
+.slidev-layout h1, .slidev-layout h2 { letter-spacing: -.055em; font-weight: 650; line-height: 1.08; margin: 0 0 1.15rem; }
+.slidev-layout h1 { font-size: 3.85rem; max-width: 21ch; }
+.slidev-layout h2 { font-size: 3.05rem; max-width: 24ch; }
+.slidev-layout p { line-height: 1.35; margin: .6rem 0; max-width: 51ch; }
+.slidev-layout strong { color: var(--yellow); font-weight: 650; }
+.slidev-layout code { font-family: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace; color: var(--blue); font-size: .91em; }
+.slidev-layout pre { border: 0; border-left: 3px solid var(--blue); border-radius: 0; background: #1d2731 !important; box-shadow: none; padding: 1.2rem 1.65rem; margin: 1.5rem 0; max-width: 100%; }
+.slidev-layout pre code { color: var(--ink); font-size: 1.28rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slidev-layout :not(pre) > code { background: transparent; padding: 0; }
+.slidev-layout a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.slidev-layout ul { margin: .7rem 0 0; padding-left: 1.4rem; line-height: 1.5; }
+.slidev-layout li { margin: .4rem 0; }
+.slidev-layout li::marker { color: var(--blue); }
+.slidev-layout blockquote { border-left: 3px solid var(--yellow); padding: .15rem 0 .15rem 1.3rem; margin: 1.4rem 0; color: var(--ink); font-style: normal; }
+.slidev-layout blockquote p { max-width: 48ch; }
+.slidev-layout table { width: 100%; font-size: 1.28rem; margin-top: 1rem; border-collapse: collapse; }
+.slidev-layout th, .slidev-layout td { padding: .58rem .85rem; border-bottom: 1px solid var(--line); text-align: left; }
+.slidev-layout th { color: var(--yellow); font-weight: 600; }
+.slidev-layout tr { background: transparent !important; }
+.slidev-layout .eyebrow { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: .77rem; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.25rem; }
+.slidev-layout .muted { color: var(--muted); }
+.slidev-layout .small { font-size: 1.05rem; line-height: 1.4; }
+.slidev-layout .source { color: var(--muted); font-size: .88rem; position: absolute; bottom: 2.6rem; left: 5.1rem; }
+.slidev-layout .accent { color: var(--blue); }
+.slidev-layout .warn { color: var(--coral); }
+.slidev-layout .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.slidev-layout .split > * { min-width: 0; }
+.slidev-layout .split p { margin-top: 0; }
+.slidev-layout .takeaway { color: var(--yellow); font-size: 2.2rem; max-width: 32ch; line-height: 1.25; margin-top: 1.75rem; }
+.slidev-layout .path { color: var(--muted); font: 1.02rem 'IBM Plex Mono', Consolas, monospace; margin-top: 1rem; overflow-wrap: anywhere; }
+.slidev-layout .rule { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1.5rem; }
+.slidev-layout .big-command { font: 2.15rem/1.3 'IBM Plex Mono', Consolas, monospace; color: var(--blue); letter-spacing: -.05em; margin: 2rem 0; overflow-wrap: anywhere; }
+.slidev-layout .pin { font: 1rem/1.5 'IBM Plex Mono', Consolas, monospace; overflow-wrap: anywhere; color: var(--coral); max-width: 58ch; }
+.slidev-layout .diagram { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.5rem; gap: 1.1rem; }
+.slidev-layout .diagram > div { border-top: 3px solid var(--blue); padding-top: 1.1rem; font-size: 1.25rem; }
+.slidev-layout .diagram b { display: block; font-size: 1.65rem; color: var(--ink); }
+.slidev-layout .diagram span { color: var(--muted); }
+.slidev-layout .slidev-page { background: var(--canvas); }
+.slidev-layout .slidev-code-wrapper { margin: 0; }
+@media (max-width: 850px) { .slidev-layout { padding: 2.5rem; } .slidev-layout h1 { font-size: 2.8rem; } .slidev-layout h2 { font-size: 2.3rem; } .slidev-layout .split { grid-template-columns: 1fr; gap: 1rem; } .slidev-layout .source { left: 2.5rem; } }

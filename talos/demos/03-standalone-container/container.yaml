@@ -1,0 +1,20 @@
+apiVersion: v1alpha1
+kind: ContainerConfig
+name: heartbeat
+image: docker.io/library/busybox:1.37.0@sha256:bdf57e528e45e4433820e045b29b4597825a1c9e38353532d90a01445013f82e
+entrypoint:
+  - /bin/sh
+args:
+  - -c
+  - 'while true; do date; sleep 30; done'
+runAs:
+  uid: 65534
+  gid: 65534
+security:
+  profile: restricted
+network:
+  mode: none
+resources:
+  limits:
+    cpu: 100m
+    memory: 32MiB

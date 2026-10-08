@@ -1,0 +1,6 @@
+# Optional persistent guest storage. Declare writable vm-data separately.
+apiVersion: v1alpha1
+kind: StoragePool
+name: talos-demo-pool
+volume:
+  name: vm-data

@@ -1,0 +1,18 @@
+{
+  "name": "talos-cli-workshop-slides",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md --out dist",
+    "export": "slidev export slides.md --output talos-cli-workshop.pdf",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0",
+    "@slidev/theme-default": "0.25.0",
+    "playwright-chromium": "1.64.0",
+    "pdf-lib": "1.17.1"
+  }
+}

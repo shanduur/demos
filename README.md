@@ -1,3 +1,21 @@
+# Demos
+
+## Talos CLI workshop
+
+The [Slidev presentation and recreatable demos](talos/README.md) live under `talos/`.
+Each demo has its own folder, preparation script, walkthrough, and YAML examples.
+
+```bash
+cd talos
+make tools check slides-install build
+make slides
+```
+
+Released demos use Talos v1.14.2. Native guest VM examples are development-only;
+see the [verification report](talos/verification.md) for tested and untested paths.
+
+## Original demo preparation notes
+
 You are an engineer preparing demo for stakeholders. To ensure everything works as expected, you will use DemoMagic helper and few additional scripts. You need to create `./demo.sh` and `./pre-demo.sh` files to automate the demo preparation and execution process. Below are the steps you should follow to create these scripts:
 
 1. **Create `./pre-demo.sh`**: This script will be responsible for setting up the environment. It will run the image cache generation script. It can be run and tested independently to ensure that the environment is correctly set up before the actual demo.

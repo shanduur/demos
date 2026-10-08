@@ -1,0 +1,11 @@
+# Optional prerequisites. Review capacity before applying on a disposable host.
+# Directory volumes share EPHEMERAL, rather than allocating disk partitions.
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: vm-images
+volumeType: directory
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: vm-data
+volumeType: directory

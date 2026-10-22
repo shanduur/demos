@@ -6,11 +6,13 @@
 #
 # example:
 # to disable simulated typing
-# . ../demo-magic.sh -d
+# . "${SCRIPT_DIR}/../../lib/demo-magic.sh" -d
 #
 # pass -h to see all options
 #################################
-. ./demo-magic.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SCRIPT_DIR}"
+. "${SCRIPT_DIR}/../../lib/demo-magic.sh"
 
 
 ########################

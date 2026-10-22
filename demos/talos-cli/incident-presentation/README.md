@@ -6,7 +6,7 @@ Short Polish talk and automatic DemoMagic walkthrough. Target duration: 15–20 
 
 Use Node.js 24 and npm for the deck. Docker is required only for the live demo, not for slides or PDF export.
 
-From `talos/`:
+From `demos/talos-cli/`:
 
 ```bash
 make incident-install
@@ -27,7 +27,7 @@ Static site: `incident-presentation/dist/`. PDF: `incident-presentation/talos-no
 
 Requires Docker, kubectl, Bash, Python 3, curl, and internet access for initial downloads. Use Linux for the live Docker demo. The installed talosctl and Talos node image are pinned to v1.14.2. This reuses the repository's named Docker lab, not the current kubectl context.
 
-From `talos/`:
+From `demos/talos-cli/`:
 
 ```bash
 make tools
@@ -43,7 +43,7 @@ Preparation creates an owned `talos-no-ssh-demo` namespace and schedules a heart
 make incident
 ```
 
-The script uses the repository's `demo-magic.sh` with automatic execution and no Enter prompts. Set `DEMO_TYPING_SPEED=30` if `pv` is installed and simulated typing is wanted; the default prints immediately. The displayed `t` and `k` helpers always supply the lab's credentials and explicit Talos endpoint/worker. No ambient kubeconfig or talosconfig is used.
+The script uses the repository's `lib/demo-magic.sh` with automatic execution and no Enter prompts. Set `DEMO_TYPING_SPEED=30` if `pv` is installed and simulated typing is wanted; the default prints immediately. The displayed `t` and `k` helpers always supply the lab's credentials and explicit Talos endpoint/worker. No ambient kubeconfig or talosconfig is used.
 
 Sequence:
 
@@ -94,7 +94,7 @@ Do not prune Docker globally or change host mount limits as part of this demo.
 
 ## Verify
 
-From `talos/`, `make check` runs the existing shell/safety/offline checks and includes the new scripts. Build and export the deck, leave `make incident-slides` running in a separate terminal, then run:
+From `demos/talos-cli/`, `make check` runs the existing shell/safety/offline checks and includes the new scripts. Build and export the deck, leave `make incident-slides` running in a separate terminal, then run:
 
 ```bash
 cd incident-presentation

@@ -5,10 +5,10 @@ PROVIDER="${PROVIDER:-docker}"
 CLUSTER_NAME="talos-cli-demo-${PROVIDER}"
 LAB_ROOT="${LAB_ROOT:-$TALOS_ROOT/.state/$PROVIDER}"
 TALOSCTL="${TALOSCTL:-$TALOS_ROOT/.state/tools/talosctl}"
-# shellcheck source=../../demo-magic.sh
+# shellcheck source=../../../lib/demo-magic.sh
 # Demo-magic unsets TYPE_SPEED for -d and reads it before returning.
 set +u
-source "$TALOS_ROOT/../demo-magic.sh" -d -n
+source "$TALOS_ROOT/../../lib/demo-magic.sh" -d -n
 export TYPE_SPEED="${DEMO_TYPING_SPEED:-}"
 export DEMO_PROMPT='$ '
 set -u

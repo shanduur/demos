@@ -22,7 +22,7 @@ Final CodeRabbit re-review completed with zero findings and the major-severity g
 
 CodeRabbit identified a valid fresh-checkout test prerequisite issue: safety tests required a downloaded client before reaching the guards under test. It was reproduced RED with a missing client and fixed by stubbing only the version prerequisite in these tests; the same invocation then passed GREEN.
 
-A lockfile warning was checked against the repository: `talos/incident-presentation/package-lock.json` is included in the source changes, `git ls-files --error-unmatch` finds it, and `npm ci` succeeds. It is not a missing deliverable.
+A lockfile warning was checked against the repository: `demos/talos-cli/incident-presentation/package-lock.json` is included in the source changes, `git ls-files --error-unmatch` finds it, and `npm ci` succeeds. It is not a missing deliverable.
 
 ## Limits found during rehearsal
 

@@ -204,7 +204,7 @@ talosctl machineconfig patch "$BASE" \
 talosctl validate --config "$OUT" --mode metal
 ```
 
-Run `make offline` from `talos/` first. Local validation is not proof of deployment.
+Run `make offline` from `demos/talos-cli/` first. Local validation is not proof of deployment.
 
 ---
 
@@ -228,7 +228,7 @@ Run `make offline` from `talos/` first. Local validation is not proof of deploym
 # A local QEMU cluster is different
 
 ```bash
-# Run from talos/ in a terminal with sudo permission.
+# Run from demos/talos-cli/ in a terminal with sudo permission.
 make qemu-lab
 make qemu
 ```
@@ -240,7 +240,7 @@ This creates Talos nodes as local VMs, not guests on an existing node. The wrapp
 # Ask the same provisioner to show it
 
 ```bash
-# Still from talos/; use the downloaded exact client.
+# Still from demos/talos-cli/; use the downloaded exact client.
 sudo .state/tools/talosctl cluster show \
   --provisioner qemu --name talos-cli-demo-qemu \
   --state .state/qemu/clusters

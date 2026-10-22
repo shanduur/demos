@@ -1,46 +1,47 @@
 # Demos
 
-## Nie ma SSH. Jest awaria.
+Every demo lives under `demos/`, with its own scripts and configuration files.
+The repository root is an index, not an executable demo.
 
-The [short Polish Slidev talk and automatic incident demo](talos/incident-presentation/README.md) diagnose and restore kubelet on the disposable Talos worker.
+| Demo | Contents |
+| --- | --- |
+| [Airgapped Talos](demos/airgapped/README.md) | Original QEMU image-cache and nginx walkthrough |
+| [Volumes and lifecycle](demos/volumes-and-lifecycle/README.md) | Original directory/virtiofs and upgrade walkthrough |
+| [Talos CLI workshop](demos/talos-cli/README.md) | Slidev deck, owned Docker/QEMU labs, and individually foldered walkthroughs |
+| [Nie ma SSH. Jest awaria.](demos/talos-cli/incident-presentation/README.md) | Short Polish Slidev talk and the `06-no-ssh-incident` walkthrough |
+
+## Short no-SSH talk
 
 ```bash
-cd talos
+cd demos/talos-cli
 make incident-install incident-slides
 ```
 
-## Talos CLI workshop
+The presentation uses port 3038 and binds to all interfaces; use a trusted network.
+The live incident has separate preparation and cleanup instructions in its README.
 
-The [Slidev presentation and recreatable demos](talos/README.md) live under `talos/`.
-Each demo has its own folder, preparation script, walkthrough, and YAML examples.
+## Layout
 
-```bash
-cd talos
-make tools check slides-install build
-make slides
+```text
+demos/
+  airgapped/                  # demo.sh, pre-demo.sh, apps, patches, image list
+  volumes-and-lifecycle/      # demo.sh and volume patches
+  talos-cli/
+    demos/                   # Each numbered walkthrough owns its scripts/YAML
+    presentation/            # Full workshop slides
+    incident-presentation/   # Short no-SSH talk
+    scripts/                 # Shared, guarded lab tooling
+    tests/
+lib/
+  demo-magic.sh               # One vendored helper shared by all demos
+templates/
+  demo/                      # Starter script and authoring instructions
 ```
 
-Released demos use Talos v1.14.2. Native guest VM examples are development-only;
-see the [verification report](talos/verification.md) for tested and untested paths.
+The original airgapped and lifecycle demos require the author's Talos development
+build environment. Their READMEs retain those prerequisites; they are not part of
+the released v1.14.2 lab. See the workshop's [verification report](demos/talos-cli/verification.md)
+for tested and untested paths.
 
-## Original demo preparation notes
-
-You are an engineer preparing demo for stakeholders. To ensure everything works as expected, you will use DemoMagic helper and few additional scripts. You need to create `./demo.sh` and `./pre-demo.sh` files to automate the demo preparation and execution process. Below are the steps you should follow to create these scripts:
-
-1. **Create `./pre-demo.sh`**: This script will be responsible for setting up the environment. It will run the image cache generation script. It can be run and tested independently to ensure that the environment is correctly set up before the actual demo.
-
-2. **Create `./demo.sh`**: This script will execute the demo. It will source the DemoMagic helper, show the pre-created patches, and run (or pretend to run if the command was used in `pre-demo.sh`) the list of commands specified in `./commands.sh`. It should also include any necessary setup or teardown steps to ensure a smooth demo experience. Remember to include comments in your scripts for clarity. The talosctl should be executed from the talos repository.
-
-3. **Create** any additional files that are required by demo and not present, e.g. `apps/nginx.yaml`, ensure version match with cached images, etc.
-
-The demo should be fully automatic - no typing, no manual enter. Use DemoMagic to it's full potential to create an engaging and interactive demo for the stakeholders. Make sure to test both scripts independently to ensure they work as expected before the actual demo.
-
-Resources:
-- Talos Repository: /home/shanduur/Repos/shanduur/talos
-- Sidero Labs Docs: /home/shanduur/Repos/shanduur/siderolabs-docs/
-- Precreated Patches: ./patches/*
-- List of commands to execute: ./commands.sh 
-- Demo template: ./demo-template.sh
-- DemoMagic helper documentation: https://raw.githubusercontent.com/paxtonhare/demo-magic/refs/heads/master/README.md
-
-Before implementing anything read the DemoMagic helper documentation to understand how it works and how to use it effectively in your scripts. This will help you create a more engaging and interactive demo for the stakeholders.
+To add a demo, start with [templates/demo](templates/demo/README.md). Keep its
+assets inside its own directory; share helpers through `lib/` instead of copying them.

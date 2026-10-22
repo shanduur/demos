@@ -3,12 +3,16 @@ name: Talos workshop
 on:
   pull_request:
     paths:
-      - talos/**
+      - demos/**
+      - templates/**
+      - lib/demo-magic.sh
       - .github/workflows/talos.yaml
   push:
     branches: [main]
     paths:
-      - talos/**
+      - demos/**
+      - templates/**
+      - lib/demo-magic.sh
       - .github/workflows/talos.yaml
 
 permissions:
@@ -24,8 +28,17 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: talos/presentation/package-lock.json
+          cache-dependency-path: |
+            demos/talos-cli/presentation/package-lock.json
+            demos/talos-cli/incident-presentation/package-lock.json
       - name: Verify official client, scripts, and offline YAML round trip
-        run: make -C talos tools check
-      - name: Install locked dependencies and build the Slidev deck
-        run: make -C talos slides-install build
+        run: make -C demos/talos-cli tools check
+      - name: Check the relocated legacy demos and template syntax
+        run: |
+          bash -n demos/airgapped/demo.sh
+          bash -n demos/airgapped/pre-demo.sh
+          bash -n demos/airgapped/commands.sh
+          bash -n demos/volumes-and-lifecycle/demo.sh
+          bash -n templates/demo/demo.sh
+      - name: Install locked dependencies and build both Slidev decks
+        run: make -C demos/talos-cli slides-install build incident-install incident-build

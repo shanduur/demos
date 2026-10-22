@@ -51,7 +51,7 @@ Brak SSH nie oznacza braku uprzywilejowanego dostępu do hosta: API jest potęż
 <p class="small muted">Kontenery Talosa współdzielą jądro hosta. To nie jest demonstracja bootowania VM ani awarii dysku.</p>
 
 <!--
-1:00. Przed pokazem: z talos/ uruchom make lab incident-prepare. Przygotuj drugi terminal.
+1:00. Przed pokazem: z demos/talos-cli/ uruchom make lab incident-prepare. Przygotuj drugi terminal.
 Skrypty wymagają lokalnego markera własności, jawnego workera i konfiguracji tego labu.
 Nie wykonujemy mutacji na cudzym klastrze. Ten konkretny scenariusz działa wyłącznie z backendem Docker.
 -->
@@ -61,7 +61,7 @@ Nie wykonujemy mutacji na cudzym klastrze. Ten konkretny scenariusz działa wył
 # Najpierw potwierdź cel
 
 ```bash
-# Z katalogu talos/incident-presentation
+# Z katalogu demos/talos-cli/incident-presentation
 DEMO=../demos/06-no-ssh-incident
 source "$DEMO/common.sh"
 assert_worker
@@ -148,12 +148,12 @@ To weryfikacja konkretnego workloadu, nie dowód sprawności dowolnej aplikacji.
 
 <div class="big-command">make incident</div>
 
-<p>Z katalogu <code>talos/</code>. DemoMagic pokazuje i wykonuje rzeczywiste polecenia.</p>
+<p>Z katalogu <code>demos/talos-cli/</code>. DemoMagic pokazuje i wykonuje rzeczywiste polecenia.</p>
 <p class="small muted">Błędny argument → NotReady → logi przez Talos → naprawa → Ready i heartbeat.</p>
 <p class="warning">Awaria przerwała pokaz? <code>make incident-cleanup</code></p>
 
 <!--
-4:00. Przełącz na przygotowany terminal w talos/ i uruchom make incident.
+4:00. Przełącz na przygotowany terminal w demos/talos-cli/ i uruchom make incident.
 Domyślnie przebieg jest automatyczny. Aby dodać symulowane wpisywanie, uruchom DEMO_TYPING_SPEED=30 make incident; wymagane jest pv. Skrypt nie czeka na Enter między poleceniami.
 Skrypt ma ograniczone oczekiwanie i potrafi obsłużyć Ready False oraz Unknown. Talos pozostaje osiągalny, a Kubernetes API nie jest psute.
 Wskazuj przyczynę w logu, nie czytaj wszystkich linii. Pułapka naprawy działa best effort: nie przeżyje SIGKILL ani utraty hosta/API.

@@ -12,7 +12,7 @@ export TALOS_VERSION=$(${TALOSCTL} version --client --short | awk '{v=$2} END {p
 echo "docker.io/library/nginx:1.29.7" | tee images.txt
 ${TALOSCTL} image k8s-bundle | tee -a images.txt
 ${TALOSCTL} image talos-bundle --overlays=false --extensions=false \
-    ${TALOSCTL} images integration --installer-tag=${TALOS_VERSION} --registry-and-user=127.0.0.1:5005
+    ${TALOSCTL} images integration --installer-tag=${TALOS_VERSION} --registry-and-user=127.0.0.1:5005 \
     | tee -a images.txt
 
 # DURING DEMO (pe statement)

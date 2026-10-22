@@ -67,7 +67,7 @@ incident-cleanup: ## Restore worker and remove only the labeled incident namespa
 incident-install: ## Install locked dependencies for the short Polish talk.
 	npm --prefix incident-presentation ci
 
-incident-slides: ## Serve the short talk on localhost:3036.
+incident-slides: ## Serve the short talk on 0.0.0.0:3038 (trusted networks only).
 	npm --prefix incident-presentation run dev
 
 incident-build: ## Build the short talk as a static site.

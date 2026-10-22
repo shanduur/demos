@@ -37,7 +37,7 @@ class OwnershipTests(unittest.TestCase):
 
     def test_same_path_and_node_cannot_authorize_a_different_host(self):
         with tempfile.TemporaryDirectory() as parent:
-            root = Path(parent) / "talos"
+            root = Path(parent) / "demos/talos-cli"
             state, env = self.fixture(root)
             observed = resource()
             (root / "resource.json").write_text(json.dumps(observed))
@@ -84,8 +84,10 @@ class OwnershipTests(unittest.TestCase):
             shutil.copy2(SCRIPT_ROOT / relative, target)
         helper = Path(os.environ.get("COUNTERFACTUAL_OWNERSHIP_HELPER", ROOT / "scripts/native-ownership.py"))
         shutil.copy2(helper, root / "scripts/native-ownership.py")
-        # common.sh expects the repository's vendored demo-magic one directory up.
-        shutil.copy2(ROOT.parent / "demo-magic.sh", root.parent / "demo-magic.sh")
+        # Reproduce demos/<name>/ and lib/ so common.sh loads the real helper.
+        helper_dir = root.parents[1] / "lib"
+        helper_dir.mkdir(exist_ok=True)
+        shutil.copy2(ROOT.parents[1] / "lib/demo-magic.sh", helper_dir / "demo-magic.sh")
         state = root / ".state/native-vm"
         state.mkdir(parents=True)
         (state / "selected-host-uuid").write_text(HOST_UUID)
@@ -129,7 +131,7 @@ elif 'patch' in args:
 
     def test_failed_before_creation_has_no_cleanup_authority(self):
         with tempfile.TemporaryDirectory() as parent:
-            root = Path(parent) / "talos"
+            root = Path(parent) / "demos/talos-cli"
             state, env = self.fixture(root)
             env["FAIL_PATCH"] = "1"
             result = self.run_script(root, "demo.sh", env)
@@ -138,7 +140,7 @@ elif 'patch' in args:
 
     def test_cleanup_consumes_proof_and_refuses_later_name_reuse(self):
         with tempfile.TemporaryDirectory() as parent:
-            root = Path(parent) / "talos"
+            root = Path(parent) / "demos/talos-cli"
             state, env = self.fixture(root)
             observed = resource()
             (root / "resource.json").write_text(json.dumps(observed))
@@ -158,7 +160,7 @@ elif 'patch' in args:
 
     def test_cleanup_refuses_reused_resource_identity_before_mutation(self):
         with tempfile.TemporaryDirectory() as parent:
-            root = Path(parent) / "talos"
+            root = Path(parent) / "demos/talos-cli"
             state, env = self.fixture(root)
             original = resource()
             recreated = copy.deepcopy(original)
@@ -173,7 +175,7 @@ elif 'patch' in args:
 
     def test_already_absent_cleanup_consumes_proof_without_mutation(self):
         with tempfile.TemporaryDirectory() as parent:
-            root = Path(parent) / "talos"
+            root = Path(parent) / "demos/talos-cli"
             state, env = self.fixture(root)
             (root / "resource.json").write_text("null")
             (state / "owner").write_text(json.dumps(ownership.proof(resource(), env["NODE"], env["TALOSCONFIG"], "talos-iso-demo", "vm", HOST_UUID)))

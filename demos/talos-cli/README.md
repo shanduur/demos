@@ -9,7 +9,7 @@ The [full cheat sheet](cheat-sheet.md) contains the longer command reference.
 Requires Node.js 22 and npm. Dependencies are pinned in `presentation/package-lock.json`.
 
 ```bash
-cd talos
+cd demos/talos-cli
 make slides-install
 make slides                 # Local Slidev, keyboard navigation and presenter mode
 make build                  # Static site in presentation/dist/
@@ -42,7 +42,7 @@ stop on failure, and proceed automatically without typing or Enter. Set
 `DEMO_TYPING_SPEED=40` with `pv` installed to animate commands.
 
 ```bash
-cd talos
+cd demos/talos-cli
 make tools                  # v1.14.2, checked against release sha256sum.txt
 make offline                # No node/cluster needed; full offline validation
 make lab                    # One controlplane and one worker in Docker

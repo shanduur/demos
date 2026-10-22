@@ -1,0 +1,80 @@
+/* Local system fonts only; Slidev default theme, no remote font dependency. */
+:root {
+  --canvas: #111922;
+  --panel: #1b2934;
+  --ink: #f4f7f8;
+  --muted: #aebec8;
+  --blue: #78bde7;
+  --yellow: #f1d077;
+  --coral: #f29b86;
+  --green: #91d3aa;
+  --line: #526571;
+}
+html, body, #app, .slidev-layout { background: var(--canvas); color: var(--ink); }
+.slidev-layout {
+  padding: 3.6rem 4.6rem;
+  font-family: 'Segoe UI', 'Avenir Next', Arial, sans-serif;
+  font-size: 1.58rem;
+  line-height: 1.25;
+}
+.slidev-layout h1, .slidev-layout h2 {
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.07;
+  margin: 0 0 1.2rem;
+  color: var(--ink);
+}
+.slidev-layout h1 { font-size: 3.45rem; max-width: 24ch; }
+.slidev-layout h2 { font-size: 2.25rem; max-width: 28ch; }
+.slidev-layout p { max-width: 62ch; margin: .8rem 0; line-height: 1.37; }
+.slidev-layout .eyebrow, .slidev-layout .label, .slidev-layout .sources {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .05em;
+}
+.slidev-layout .eyebrow { text-transform: uppercase; color: var(--blue); font-size: 1.04rem; margin-bottom: 1.35rem; }
+.slidev-layout .byline { color: var(--yellow); font-size: 1.6rem; margin-top: 2rem; }
+.slidev-layout .small { font-size: 1.15rem; line-height: 1.4; }
+.slidev-layout .muted { color: var(--muted); }
+.slidev-layout .blue { color: var(--blue); }
+.slidev-layout .yellow { color: var(--yellow); }
+.slidev-layout .coral { color: var(--coral); }
+.slidev-layout .green { color: var(--green); }
+.slidev-layout .label { display: block; font-size: 1.2rem; font-weight: 700; margin-bottom: .55rem; }
+.slidev-layout .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin: 1.5rem 0; }
+.slidev-layout .split > div { min-width: 0; border-top: 3px solid var(--blue); padding-top: 1rem; }
+.slidev-layout .split > div:nth-child(2) { border-color: var(--yellow); }
+.slidev-layout .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; margin: 2rem 0 1rem; }
+.slidev-layout .choices > div { display: flex; flex-direction: column; gap: .75rem; border-top: 3px solid var(--blue); padding-top: 1rem; }
+.slidev-layout .choices > div:nth-child(2) { border-color: var(--yellow); }
+.slidev-layout .choices b { font-size: 1.65rem; }
+.slidev-layout .choices span:last-child { font-size: 1.25rem; color: var(--muted); line-height: 1.4; }
+.slidev-layout .number { color: var(--blue); font-size: 1.1rem; }
+.slidev-layout .choices > div:nth-child(2) .number { color: var(--yellow); }
+.slidev-layout .takeaway { color: var(--yellow); font-size: 1.7rem; margin-top: 1.6rem; max-width: 50ch; }
+.slidev-layout .warning { color: var(--coral); font-size: 1.28rem; font-weight: 650; }
+.slidev-layout code, .slidev-layout .big-command {
+  font-family: 'DejaVu Sans Mono', Consolas, monospace;
+}
+.slidev-layout :not(pre) > code { background: transparent; color: var(--blue); padding: 0; font-size: .84em; }
+.slidev-layout pre {
+  background: var(--panel) !important;
+  border: 0;
+  border-left: 4px solid var(--blue);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1rem 1.35rem;
+  margin: 1.3rem 0;
+  max-width: 100%;
+}
+.slidev-layout pre code { color: var(--ink); font-size: 1.25rem; line-height: 1.45; white-space: pre; }
+.slidev-layout .big-command { color: var(--blue); font-size: 1.72rem; letter-spacing: -.035em; white-space: nowrap; margin: 2rem 0; }
+.slidev-layout .sources { position: absolute; bottom: 2rem; left: 4.6rem; font-size: .9rem; color: var(--muted); }
+.slidev-layout a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+.slidev-layout .workflow { display: flex; flex-wrap: wrap; gap: .7rem; margin: 2.25rem 0 1.5rem; }
+.slidev-layout .workflow span { border-top: 3px solid var(--green); background: var(--panel); padding: .75rem 1rem; font-size: 1.22rem; }
+@media (max-width: 850px) {
+  .slidev-layout { padding: 2.4rem; }
+  .slidev-layout h1 { font-size: 2.65rem; }
+  .slidev-layout .split, .slidev-layout .choices { gap: 1.25rem; }
+  .slidev-layout .sources { left: 2.4rem; }
+}

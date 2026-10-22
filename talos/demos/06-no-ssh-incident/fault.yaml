@@ -1,0 +1,5 @@
+# Disposable worker only. Unknown kubelet flag intentionally prevents startup.
+apiVersion: v1alpha1
+kind: KubeletConfig
+extraArgs:
+  sysops-demo-invalid-flag: "true"

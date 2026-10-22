@@ -1,0 +1,6 @@
+# null yields no CLI argument in Talos Args. The key remains as a disabled override.
+# Preserve unrelated kubelet settings.
+apiVersion: v1alpha1
+kind: KubeletConfig
+extraArgs:
+  sysops-demo-invalid-flag: null

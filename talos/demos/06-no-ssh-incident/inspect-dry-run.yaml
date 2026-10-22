@@ -1,0 +1,5 @@
+# Preview only. The incident walkthrough never applies this label.
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  sysops-demo: inspected

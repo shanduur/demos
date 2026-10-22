@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: talos-no-ssh-demo
+  labels:
+    app.kubernetes.io/part-of: talos-no-ssh-demo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heartbeat
+  namespace: talos-no-ssh-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: no-ssh-heartbeat
+  template:
+    metadata:
+      labels:
+        app: no-ssh-heartbeat
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: talos-cli-demo-docker-worker-1
+      containers:
+        - name: heartbeat
+          image: docker.io/library/busybox:1.37.0@sha256:bdf57e528e45e4433820e045b29b4597825a1c9e38353532d90a01445013f82e
+          command:
+            - sh
+            - -c
+            - 'while true; do date -u; sleep 2; done'
+          resources:
+            requests:
+              cpu: 10m
+              memory: 8Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65534
+            capabilities:
+              drop: [ALL]
+            seccompProfile:
+              type: RuntimeDefault

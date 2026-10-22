@@ -1,5 +1,14 @@
 # Demos
 
+## Nie ma SSH. Jest awaria.
+
+The [short Polish Slidev talk and automatic incident demo](talos/incident-presentation/README.md) diagnose and restore kubelet on the disposable Talos worker.
+
+```bash
+cd talos
+make incident-install incident-slides
+```
+
 ## Talos CLI workshop
 
 The [Slidev presentation and recreatable demos](talos/README.md) live under `talos/`.

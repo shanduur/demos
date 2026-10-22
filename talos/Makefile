@@ -53,6 +53,29 @@ lint: ## Shell syntax and ShellCheck warning/error findings in new scripts.
 safety: ## Run executable negative-path tests without live infrastructure.
 	python3 -m unittest discover -s tests -v
 
+##@ Incident talk
+.PHONY: incident-prepare incident incident-cleanup incident-install incident-slides incident-build incident-export
+incident-prepare: ## Prepare heartbeat on the owned Docker worker, no fault injected.
+	TALOSCTL="$(TALOSCTL)" PROVIDER=docker bash demos/06-no-ssh-incident/pre-demo.sh
+
+incident: ## Break/diagnose/repair kubelet config on the owned Docker worker.
+	TALOSCTL="$(TALOSCTL)" PROVIDER=docker bash demos/06-no-ssh-incident/demo.sh
+
+incident-cleanup: ## Restore worker and remove only the labeled incident namespace.
+	TALOSCTL="$(TALOSCTL)" PROVIDER=docker bash demos/06-no-ssh-incident/cleanup.sh
+
+incident-install: ## Install locked dependencies for the short Polish talk.
+	npm --prefix incident-presentation ci
+
+incident-slides: ## Serve the short talk on localhost:3036.
+	npm --prefix incident-presentation run dev
+
+incident-build: ## Build the short talk as a static site.
+	npm --prefix incident-presentation run build
+
+incident-export: ## Export the short talk to PDF.
+	npm --prefix incident-presentation run export
+
 ##@ Presentation
 slides-install: ## Install the exact locked Slidev dependencies.
 	npm --prefix presentation ci

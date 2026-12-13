@@ -1,0 +1,22 @@
+# Applied once by record.sh before recording; not shown on stage.
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: vm-images
+volumeType: directory
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: vm-data
+volumeType: directory
+---
+apiVersion: v1alpha1
+kind: ContentLibraryConfig
+name: images
+backing:
+  volume: vm-images
+---
+apiVersion: v1alpha1
+kind: StoragePoolConfig
+name: pool1
+volume:
+  name: vm-data

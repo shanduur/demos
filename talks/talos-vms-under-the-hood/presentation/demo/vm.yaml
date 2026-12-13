@@ -1,0 +1,33 @@
+apiVersion: v1alpha1
+kind: VirtualMachineConfig
+name: demo
+powerState: running
+cpu:
+  count: 1
+memory:
+  size: 512MiB
+firmware:
+  type: bios
+disks:
+  - name: system
+    pool: pool1
+    size: 4GiB
+    format: qcow2
+    bootOrder: 1
+    provision:
+      fromImage:
+        library: images
+        file: guest.qcow2
+guest:
+  cloudInit:
+    pool: pool1
+    metaData: |
+      instance-id: demo-001
+      local-hostname: demo
+    userData: |
+      #cloud-config
+      password: taloscon
+      chpasswd: { expire: false }
+console:
+  serial:
+    enabled: true

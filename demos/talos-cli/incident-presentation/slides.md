@@ -27,11 +27,11 @@ Zapowiedź: popsujemy konfigurację kubelet, odczytamy przyczynę i sprawdzimy n
 # Dwa API. Dwa źródła dowodów.
 
 <div class="choices">
-  <div><span class="number">01</span><b>Kubernetes → kubectl</b><span>Co widzi klaster? Node, Pod, zdarzenia.</span></div>
-  <div><span class="number">02</span><b>Talos → talosctl</b><span>Co dzieje się na węźle? Usługi, logi, runtime.</span></div>
+  <div><span class="number">01</span><b>Kubernetes -> kubectl</b><span>Co widzi klaster? Node, Pod, zdarzenia.</span></div>
+  <div><span class="number">02</span><b>Talos -> talosctl</b><span>Co dzieje się na węźle? Usługi, logi, runtime.</span></div>
 </div>
 
-<p class="takeaway">Node NotReady ≠ niedostępny system.</p>
+<p class="takeaway">Node NotReady != niedostępny system.</p>
 
 <!--
 1:00. Nie utożsamiaj NotReady z awarią Kubernetes API ani utratą maszyny.
@@ -132,7 +132,7 @@ extraArgs:
   sysops-demo-invalid-flag: null
 ```
 
-<p class="small muted">Podgląd → patch <code>no-reboot</code> → Node Ready → rollout i logi heartbeat.</p>
+<p class="small muted">Podgląd -> patch <code>no-reboot</code>-> Node Ready -> rollout i logi heartbeat.</p>
 <p class="warning">Sukces RPC nie jest dowodem odzyskania sprawności.</p>
 
 <!--
@@ -149,7 +149,7 @@ To weryfikacja konkretnego workloadu, nie dowód sprawności dowolnej aplikacji.
 <div class="big-command">make incident</div>
 
 <p>Z katalogu <code>demos/talos-cli/</code>. DemoMagic pokazuje i wykonuje rzeczywiste polecenia.</p>
-<p class="small muted">Błędny argument → NotReady → logi przez Talos → naprawa → Ready i heartbeat.</p>
+<p class="small muted">Błędny argument -> NotReady -> logi przez Talos -> naprawa -> Ready i heartbeat.</p>
 <p class="warning">Awaria przerwała pokaz? <code>make incident-cleanup</code></p>
 
 <!--
@@ -170,7 +170,7 @@ t get kubeletstatuses.kubernetes.talos.dev
 ```
 
 <p class="small muted">Samo <code>t get rd</code> pokazuje katalog typów. Pełna nazwa unika kolizji krótkich aliasów.</p>
-<p class="takeaway">Zasób statusu ≠ pełna konfiguracja z sekretami.</p>
+<p class="takeaway">Zasób statusu != pełna konfiguracja z sekretami.</p>
 
 <!--
 0:45. Ten krok jest też w skrypcie przed naprawą. Wspieramy odkrywanie zamiast kucia aliasów na pamięć.

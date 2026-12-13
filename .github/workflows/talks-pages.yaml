@@ -1,0 +1,57 @@
+name: Talks (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - talks/**
+      - .github/workflows/talks-pages.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # playwright-chromium is only needed for PDF/PNG export, not for the web build.
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: talks/*/presentation/package-lock.json
+      # Landing page at the site root, each deck under /<talk>/.
+      # Relative base + hash router: every build works under any Pages path.
+      - name: Build landing page and decks
+        run: |
+          mkdir -p _site
+          cp talks/index.html _site/
+          for deck in talks/*/presentation; do
+            talk="$(basename "$(dirname "$deck")")"
+            (cd "$deck" && npm ci && npx slidev build slides.md --out "$GITHUB_WORKSPACE/_site/$talk" --base ./ --router-mode hash)
+          done
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

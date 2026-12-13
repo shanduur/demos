@@ -1,6 +1,8 @@
 # Demos
 
 Every demo lives under `demos/`, with its own scripts and configuration files.
+Conference talks live under `talks/`; GitHub Pages serves `talks/index.html` as
+the landing page and each talk's deck under `/<talk>/`.
 The repository root is an index, not an executable demo.
 
 | Demo | Contents |
@@ -9,6 +11,7 @@ The repository root is an index, not an executable demo.
 | [Volumes and lifecycle](demos/volumes-and-lifecycle/README.md) | Original directory/virtiofs and upgrade walkthrough |
 | [Talos CLI workshop](demos/talos-cli/README.md) | Slidev deck, owned Docker/QEMU labs, and individually foldered walkthroughs |
 | [Nie ma SSH. Jest awaria.](demos/talos-cli/incident-presentation/README.md) | Short Polish Slidev talk and the `06-no-ssh-incident` walkthrough |
+| [Talos can run VMs now](talks/talos-vms-under-the-hood/presentation/README.md) | TalosCon 2027 deck with recorded demo, published to Pages |
 
 ## Short no-SSH talk
 
@@ -32,6 +35,9 @@ demos/
     incident-presentation/   # Short no-SSH talk
     scripts/                 # Shared, guarded lab tooling
     tests/
+talks/
+  index.html                 # Pages landing page: list of talks
+  talos-vms-under-the-hood/  # TalosCon 2027 deck (presentation/)
 lib/
   demo-magic.sh               # One vendored helper shared by all demos
 templates/

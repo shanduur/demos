@@ -1,0 +1,21 @@
+{
+  "name": "talos-vms-under-the-hood-slides",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "theme"
+  ],
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md --out dist",
+    "export": "slidev export slides.md --output talos-vms-under-the-hood.pdf",
+    "theme:dev": "slidev theme/example.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0",
+    "playwright-chromium": "1.64.0"
+  },
+  "dependencies": {
+    "asciinema-player": "3.19.0"
+  }
+}

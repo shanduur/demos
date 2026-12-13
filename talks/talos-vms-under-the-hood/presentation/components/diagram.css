@@ -1,0 +1,22 @@
+/* Shared look for the click-driven SVG diagrams. Elements with .step fade in when .on. */
+.dg { width: 100%; }
+.dg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg text { font-family: var(--tc-font); font-size: 15px; fill: var(--tc-ink); }
+.dg .mono { font-family: var(--tc-font-mono); font-size: 13px; }
+.dg .muted { fill: var(--tc-muted); }
+.dg .box { fill: #ffffff; stroke: #c8c8c8; stroke-width: 1.5; }
+.dg .box.teal { stroke: var(--tc-teal); }
+.dg .box.pink { stroke: var(--tc-pink); }
+.dg .box.blue { stroke: var(--tc-blue); }
+.dg .box.purple { stroke: var(--tc-purple); }
+.dg .fill-teal { fill: #eef7f8; }
+.dg .fill-pink { fill: #fdeef5; }
+.dg .fill-grey { fill: #f3f3f3; }
+.dg .edge { fill: none; stroke: #9a9a9a; stroke-width: 1.5; }
+.dg .step { opacity: 0; transition: opacity 0.4s ease; }
+.dg .step.on { opacity: 1; }
+.dg .dim { opacity: 0.3; transition: opacity 0.4s ease; }
+.dg .hl { stroke-width: 2.5; }
+.dg .pink-t { fill: var(--tc-pink); }
+.dg .teal-t { fill: var(--tc-teal); }
+.dg .bold { font-weight: 700; }
